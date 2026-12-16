@@ -1,0 +1,6 @@
+# The friend's own screenshots and any other pictures in the project root stay private
+/*.jpeg
+/*.jpg
+/*.png
+/*.heic
+.DS_Store

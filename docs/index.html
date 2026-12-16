@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lunch Crew</title>
+<meta name="claude:search" content="A weekly lunch, snack and breakfast planner for a family with picky eaters. Each child gets their own named list of foods they will eat, and one tap fills the week with lunchbox ideas and snacks drawn from those lists, which can then be edited by hand. It looks like a cheerful phone app with cute food and animal characters, a week view like a meal-planning app, and a shopping list for foods that ran out.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dc3f30">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lunch Crew">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#fff;--ink:#2a1c14;--mute:#7a685d;--line:#f0e5dd;--soft:#fdf5ef;--card:#fff;--chip:#fbefe6;--band:#dc3f30;--hot:#dc3f30;--sun:#ffc83d;--sunink:#2a1c14;--tbg:#2a1c14;--tink:#fff;--tbtn:#ffc83d;--shadow:0 1px 2px rgba(70,30,10,.08),0 6px 18px rgba(70,30,10,.08);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1a1412;--ink:#f7ece5;--mute:#b4a399;--line:#342a26;--soft:#221b18;--card:#241c19;--chip:#302622;--band:#ad3227;--hot:#ff7a66;--tbg:#f7ece5;--tink:#2a1c14;--tbtn:#b8352a;--shadow:0 0 0 1px #342a26;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1a1412;--ink:#f7ece5;--mute:#b4a399;--line:#342a26;--soft:#221b18;--card:#241c19;--chip:#302622;--band:#ad3227;--hot:#ff7a66;--tbg:#f7ece5;--tink:#2a1c14;--tbtn:#b8352a;--shadow:0 0 0 1px #342a26;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4,.brand,.lbl,.btn,.fill,.ghost,.tabs button,.card b,.sh-t b,.done{font-family:Fredoka,ui-rounded,system-ui,sans-serif;font-weight:600}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2f7bff;outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.band{background:var(--band);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.band .wrap{padding-top:8px;padding-bottom:20px}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.brand{font-size:18px;display:flex;align-items:center;gap:8px}
+.brand .bp{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center}.brand .bp svg{width:30px;height:30px}
+.icon{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;flex:none}
+.icon svg{width:24px;height:24px}
+.band .icon:active{background:rgba(255,255,255,.2)}
+.range{display:flex;align-items:center;gap:6px;margin:4px -8px 0}
+.range h1{margin:0;flex:1;text-align:center;font-size:clamp(30px,8.5vw,46px);line-height:1.05}
+.band h1.title{margin:6px 0 4px;font-size:clamp(32px,8.5vw,46px);line-height:1.05}
+.band p{margin:0;max-width:34em;opacity:.95}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.fill{flex:1 1 180px;min-height:52px;border-radius:16px;background:var(--sun);color:var(--sunink);font-size:19px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.fill svg,.ghost svg,.btn svg{width:22px;height:22px;flex:none}
+.fill:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
+.ghost{min-height:52px;padding:0 16px;border-radius:16px;background:rgba(255,255,255,.18);color:#fff;font-size:17px;display:flex;align-items:center;gap:8px}
+.warn{background:#fff3c4;color:#4a3300;padding:12px 16px;font-weight:700}
+.days{padding-top:4px}
+.day{padding:16px 0 8px;border-bottom:1px solid var(--line)}
+.day:last-child{border-bottom:0}
+.day h2{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:19px;line-height:1.2}
+.day h2 span{flex:1}
+.day h2 em{font-style:normal;font-size:13px;background:var(--hot);color:#fff;padding:3px 10px;border-radius:99px;font-family:Nunito,system-ui,sans-serif;font-weight:800}
+.link{color:var(--mute);font-size:15px;font-weight:700;min-height:44px;padding:0 4px;font-family:Nunito,system-ui,sans-serif}
+.day.off,.day.past{padding:4px 0}
+.day.off h2,.day.past h2{color:var(--mute);margin:0;font-size:17px}
+.day ul{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:7px 6px;margin:0 -6px;width:calc(100% + 12px);min-height:62px;border-radius:14px}
+.row:active,.card:active{background:var(--soft)}
+.pic{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
+.pic svg{width:42px;height:42px;display:block}
+.pic.big{width:66px;height:66px}.pic.big svg{width:58px;height:58px}
+.txt{display:flex;flex-direction:column;flex:1}
+.lbl{color:var(--c);font-size:14px;line-height:1.25}
+.its{font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.its.empty{color:var(--mute);font-style:italic}
+.cards{display:grid;gap:12px;padding:18px 0 8px}
+.card{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--card);border-radius:22px;padding:12px 14px 12px 12px;box-shadow:var(--shadow)}
+.card .txt b{font-size:25px;line-height:1.15;color:var(--c)}
+.card small{color:var(--mute);font-size:14px}
+.card>svg{width:22px;height:22px;color:var(--mute);flex:none}
+.card.add{justify-content:center;color:var(--mute);border:2px dashed var(--line);box-shadow:none;background:transparent;min-height:62px;font-size:18px;font-family:Fredoka,ui-rounded,system-ui,sans-serif;font-weight:600}
+.note{color:var(--mute);font-size:14px;margin:0 0 4px}
+.shop{padding:18px 0 24px}
+.shop h2{font-size:24px;margin:0 0 4px}
+.shop ul{list-style:none;margin:10px 0 0;padding:0}
+.shop li{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:17px}
+.shop li span{flex:1;overflow-wrap:anywhere}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.tabs button{flex:1;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px;color:var(--mute)}
+.tabs button[aria-current=page]{color:var(--hot)}
+.tabs svg{width:26px;height:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:44px;border-radius:999px;background:var(--chip);border:2px solid transparent;font-size:16px;max-width:100%;text-align:left}
+.chip>.ct,button.chip,.chip>button:first-child{padding:8px 14px;overflow-wrap:anywhere}
+.chip .x{width:40px;min-height:40px;display:grid;place-items:center;color:var(--mute);margin-left:-10px;padding:0}
+.chip .x svg{width:18px;height:18px}
+.chip.on{border-color:var(--c);background:var(--card)}
+.chip.out{opacity:.5}
+.chip.out>button:first-child,button.chip.out{text-decoration:line-through}
+dialog{border:0;padding:0;width:100%;max-width:640px;max-height:90vh;max-height:90dvh;margin:auto auto 0;border-radius:26px 26px 0 0;background:var(--card);color:var(--ink);overscroll-behavior:contain}
+dialog::backdrop{background:rgba(32,16,8,.5)}
+@media (min-width:720px){dialog{margin:auto;border-radius:26px;max-height:86vh}}
+.sh-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.sh-t{flex:1;display:flex;flex-direction:column}
+.sh-t b{font-size:21px;line-height:1.15}
+.sh-t small{color:var(--mute);font-size:15px}
+.done{min-height:44px;padding:0 18px;border-radius:14px;background:var(--band);color:#fff;font-size:17px;flex:none}
+.sh-body{padding:6px 16px calc(28px + env(safe-area-inset-bottom,0px))}
+.sh-body h3{font-size:18px;margin:22px 0 10px}
+.sh-body h4{font-size:15px;margin:16px 0 8px;color:var(--mute)}
+.sh-body p{margin:8px 0}
+.add{display:flex;gap:8px;margin-top:10px}
+.add input,textarea,.name{flex:1;width:100%;font-size:16px;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:0 14px}
+textarea{padding:10px 14px;min-height:96px;font:14px/1.4 ui-monospace,Menlo,monospace;resize:vertical}
+.name{font-family:Fredoka,ui-rounded,system-ui,sans-serif;font-weight:600;font-size:21px;color:var(--c)}
+.btn{min-height:48px;padding:0 18px;border-radius:14px;background:var(--chip);font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none}
+.btn.sun{background:var(--sun);color:var(--sunink)}
+.btn.danger{color:#c62828;background:transparent;border:2px solid currentColor;margin-top:28px;width:100%}
+.btn.wide{width:100%}
+.two{display:flex;gap:10px;margin-top:14px}.two .btn{flex:1}
+.hint{color:var(--mute);font-size:14px}
+.muted{color:var(--mute);font-style:italic;margin:6px 0}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.swatch{width:44px;height:44px;border-radius:50%;border:3px solid var(--card)}
+.swatch.on{box-shadow:0 0 0 3px var(--ink)}
+.picgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:6px}
+.pk{display:grid;place-items:center;padding:3px;border-radius:18px;border:3px solid transparent}
+.pk.on{border-color:var(--ink)}
+.tog{display:flex;flex-wrap:wrap;gap:8px}
+.tg{min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);font-weight:700}
+.tg.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.welcome{padding:24px 20px calc(28px + env(safe-area-inset-bottom,0px))}
+.hero{display:flex;justify-content:center;flex-wrap:wrap;gap:2px;margin:4px 0 8px}
+.welcome h2{font-size:clamp(30px,8vw,40px);line-height:1.05;margin:8px 0;text-align:center}
+.welcome>p{text-align:center;color:var(--mute);margin:0 auto 18px;max-width:28em}
+.wk{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.big{width:100%;min-height:56px;font-size:20px;margin-top:14px}
+#toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--tbg);color:var(--tink);border-radius:16px;padding:8px 10px 8px 16px;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100% - 32px);transition:opacity .2s,transform .2s;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.25);font-weight:700}
+#toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{color:var(--tbtn);font-weight:800;min-height:40px;padding:0 8px;flex:none}
+@media (prefers-reduced-motion:reduce){#toast,.fill{transition:none}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lbl,:root:not([data-theme=light]) .card .txt b,:root:not([data-theme=light]) .name{color:color-mix(in srgb,var(--c) 62%,#fff)}}
+:root[data-theme=dark] .lbl,:root[data-theme=dark] .card .txt b,:root[data-theme=dark] .name{color:color-mix(in srgb,var(--c) 62%,#fff)}
+</style>
+</head>
+<body>
+<div id="view"><header class="band"><div class="wrap"><div class="bar"><span class="brand">Lunch Crew</span></div><h1 class="title">Loading the week…</h1></div></header></div>
+<nav class="tabs" aria-label="Sections">
+  <button data-act="tab" data-t="week" id="tab-week"></button>
+  <button data-act="tab" data-t="lists" id="tab-lists"></button>
+</nav>
+<dialog id="dlg" aria-label="Edit"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2, 10);
+const low = s => String(s).trim().toLowerCase();
+
+/* ---------- cute characters (original drawings, 64x64) ---------- */
+const face = (x, y, s = 1, md = 3) => {
+  const e = 7 * s, r = 2.6 * s, h = .9 * s;
+  return `<circle cx="${x - e}" cy="${y}" r="${r}" fill="#3b2620"/><circle cx="${x + e}" cy="${y}" r="${r}" fill="#3b2620"/>` +
+    `<circle cx="${x - e + h}" cy="${y - h}" r="${h}" fill="#fff"/><circle cx="${x + e + h}" cy="${y - h}" r="${h}" fill="#fff"/>` +
+    `<ellipse cx="${x - 11 * s}" cy="${y + 5 * s}" rx="${3.2 * s}" ry="${2 * s}" fill="#ff6f8a" opacity=".5"/><ellipse cx="${x + 11 * s}" cy="${y + 5 * s}" rx="${3.2 * s}" ry="${2 * s}" fill="#ff6f8a" opacity=".5"/>` +
+    `<path d="M${x - 3 * s} ${y + md * s}q${3 * s} ${3.2 * s} ${6 * s} 0" fill="none" stroke="#3b2620" stroke-width="${1.8 * s}" stroke-linecap="round"/>`;
+};
+const SH = (rx = 18) => `<ellipse cx="32" cy="60.5" rx="${rx}" ry="2.6" fill="#000" opacity=".13"/>`;
+const PICS = {
+  toast: ['Toast', SH(19) +
+    '<path d="M12 31C7 29 7 17 18 13C25 10 39 10 46 13C57 17 57 29 52 31V52Q52 57 47 57H17Q12 57 12 52Z" fill="#c97a32"/>' +
+    '<path d="M16 31.5C12.5 30 12.5 21 20.5 17.5C26 15 38 15 43.5 17.5C51.5 21 51.5 30 48 31.5V50Q48 53 45 53H19Q16 53 16 50Z" fill="#f6c879"/>' +
+    '<path d="M40 53H45Q48 53 48 50V31.5C51.5 30 51.5 21 43.5 17.5C47 22 46.5 28 44 31V48Q44 53 40 53Z" fill="#e9ad5a"/>' +
+    '<rect x="25" y="19" width="14" height="8.5" rx="2.6" fill="#ffe27a"/><rect x="27" y="20.6" width="6" height="2" rx="1" fill="#fff8d6"/>' + face(32, 38)],
+  egg: ['Egg', SH(20) +
+    '<path d="M9 35C5 24 15 12 28 15C37 7 55 13 54 27C61 37 52 54 37 52C25 59 7 50 9 35Z" fill="#fffdf6" stroke="#ecdcc6" stroke-width="1.5"/>' +
+    '<circle cx="32" cy="33" r="14" fill="#f59e0b"/><circle cx="31" cy="32" r="12.6" fill="#ffbf3c"/><ellipse cx="26" cy="26.5" rx="3.2" ry="2" fill="#fff" opacity=".6"/>' + face(31.5, 33, .8)],
+  apple: ['Apple', SH(17) +
+    '<path d="M32 21C24 13 9 17 9 33C9 48 20 58 32 54C44 58 55 48 55 33C55 17 40 13 32 21Z" fill="#e23b3b"/>' +
+    '<path d="M44 18C51 21 55 27 55 33C55 48 44 58 32 54C42 54 50 46 50 34C50 27 48 22 44 18Z" fill="#c42b2f"/>' +
+    '<ellipse cx="19" cy="29" rx="3.6" ry="6" fill="#fff" opacity=".32" transform="rotate(20 19 29)"/>' +
+    '<path d="M32 21Q31.5 14 35 9" stroke="#7a4a24" stroke-width="3" stroke-linecap="round" fill="none"/>' +
+    '<path d="M35 14C39 7 47 6 51 8C47 15 41 16 35 14Z" fill="#4caf50"/>' + face(32, 37)],
+  strawberry: ['Strawberry', SH(14) +
+    '<path d="M32 58C17 50 9 37 12 27C14 21 21 18 32 21C43 18 50 21 52 27C55 37 47 50 32 58Z" fill="#f43f5e"/>' +
+    '<path d="M52 27C55 37 47 50 32 58C42 49 48 39 47 29C47 25 46 22 44 20C48 21 51 23 52 27Z" fill="#d92b4b"/>' +
+    [[21, 28], [43, 28], [15.5, 35], [48.5, 35], [24, 50], [40, 50], [32, 54.5]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="1.1" ry="1.7" fill="#ffe08a"/>`).join('') +
+    '<path d="M19 22L25 13L31 19L37 12L39 19L46 15L44 23L35 24L32 28L28 24Z" fill="#22a34a"/>' + face(32, 37.5, .9)],
+  cookie: ['Cookie', SH(19) +
+    '<circle cx="32" cy="34" r="22.5" fill="#b9783e"/><circle cx="31" cy="33" r="20.6" fill="#dba064"/>' +
+    [[21, 21], [41, 19], [48, 37], [16, 41], [26, 51], [42, 49], [31, 15]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4" fill="#6b3f22"/>`).join('') +
+    '<ellipse cx="22" cy="27" rx="3" ry="2" fill="#fff" opacity=".28"/>' + face(32, 34)],
+  carrot: ['Carrot', SH(9) +
+    '<path d="M32 19C27 12 22 8 17 8C19 14 25 18 32 19ZM32 19C31 10 33 5 36 2C39 8 37 15 32 19ZM32 19C37 11 43 8 48 9C45 15 39 18 32 19Z" fill="#2fa84f"/>' +
+    '<path d="M15 21Q32 15 49 21Q51 25 47 33L35 57Q32 62 29 57L17 33Q13 25 15 21Z" fill="#fb8a2e"/>' +
+    '<path d="M49 21Q51 25 47 33L35 57Q32 62 29 57Q33 57 36 50L44 31Q47 25 44 19Q47 20 49 21Z" fill="#e8731b"/>' +
+    '<path d="M22 41h4M38 45h-3M26 50h3" stroke="#d9661a" stroke-width="1.6" stroke-linecap="round"/>' + face(32, 29, .85)],
+  bunny: ['Bunny', SH(18) +
+    '<g transform="rotate(-12 23 18)"><ellipse cx="23" cy="18" rx="6.5" ry="15" fill="#fff" stroke="#e8d9e0" stroke-width="1.5"/><ellipse cx="23" cy="19" rx="3" ry="10" fill="#ffc2d1"/></g>' +
+    '<g transform="rotate(12 41 18)"><ellipse cx="41" cy="18" rx="6.5" ry="15" fill="#fff" stroke="#e8d9e0" stroke-width="1.5"/><ellipse cx="41" cy="19" rx="3" ry="10" fill="#ffc2d1"/></g>' +
+    '<ellipse cx="32" cy="41" rx="21" ry="17" fill="#fff" stroke="#e8d9e0" stroke-width="1.5"/>' +
+    '<path d="M50.5 37C53 48 44 57.5 32 57.5C42 54.5 49 47.5 50.5 37Z" fill="#f1e8ec"/>' +
+    '<ellipse cx="32" cy="44.3" rx="1.9" ry="1.3" fill="#ff8fab"/>' + face(32, 40, 1, 6.6)],
+  bear: ['Bear', SH(18) +
+    '<circle cx="15" cy="20" r="8" fill="#a8673a"/><circle cx="15" cy="20" r="4" fill="#e6b88c"/><circle cx="49" cy="20" r="8" fill="#a8673a"/><circle cx="49" cy="20" r="4" fill="#e6b88c"/>' +
+    '<circle cx="32" cy="37" r="21" fill="#a0632f"/><circle cx="31" cy="36" r="19.6" fill="#bd7b42"/>' +
+    '<ellipse cx="32" cy="44" rx="9" ry="7" fill="#efcfa6"/><ellipse cx="32" cy="40.8" rx="3.2" ry="2.2" fill="#3b2620"/>' + face(32, 32.5, 1, 12)],
+  cat: ['Cat', SH(19) +
+    '<path d="M11 31L13 8L29 19Z" fill="#f59e4c"/><path d="M14.5 25L15.5 13L23 19Z" fill="#ffc6a6"/><path d="M53 31L51 8L35 19Z" fill="#e9893a"/><path d="M49.5 25L48.5 13L41 19Z" fill="#ffc6a6"/>' +
+    '<ellipse cx="32" cy="39" rx="22" ry="18" fill="#e9893a"/><ellipse cx="31" cy="38" rx="20.5" ry="16.6" fill="#f6a04d"/>' +
+    '<path d="M32 22.5v5.5M26 23.5l1.5 4.5M38 23.5l-1.5 4.5" stroke="#d9792a" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<path d="M7 40l8 1M7 45l8-1M57 40l-8 1M57 45l-8-1" stroke="#8a5a3a" stroke-width="1.2" stroke-linecap="round"/>' +
+    '<path d="M30.3 42.2h3.4l-1.7 1.9Z" fill="#ff7f9a"/>' + face(32, 37.5, 1, 6.8)],
+  fox: ['Fox', SH(18) +
+    '<path d="M10 30L14 6L30 20Z" fill="#f97316"/><path d="M14.5 22L16 12L23.5 19Z" fill="#7c2d12"/><path d="M54 30L50 6L34 20Z" fill="#e0620c"/><path d="M49.5 22L48 12L40.5 19Z" fill="#7c2d12"/>' +
+    '<path d="M9 28Q32 14 55 28Q54 48 32 57Q10 48 9 28Z" fill="#f97316"/>' +
+    '<path d="M55 28Q54 48 32 57Q48 46 50.5 29Q53 28 55 28Z" fill="#e0620c"/>' +
+    '<path d="M10 31.5Q22 34 32 51.5V57Q14 50 10 31.5Z" fill="#fff7ee"/><path d="M54 31.5Q42 34 32 51.5V57Q50 50 54 31.5Z" fill="#f3e9df"/>' +
+    '<ellipse cx="32" cy="51.5" rx="2.6" ry="1.9" fill="#3b2620"/>' + face(32, 35.5, 1, 4.2)],
+  frog: ['Frog', SH(20) +
+    '<circle cx="20" cy="24" r="9.5" fill="#4ade80"/><circle cx="44" cy="24" r="9.5" fill="#3fcf74"/>' +
+    '<ellipse cx="32" cy="40" rx="23" ry="16" fill="#4ade80"/><path d="M55 40C55 50 45 56 32 56C44 52 51 47 52 38Z" fill="#2fbf68"/>' +
+    '<circle cx="20" cy="24" r="6" fill="#fff"/><circle cx="44" cy="24" r="6" fill="#fff"/><circle cx="21" cy="25" r="3.2" fill="#3b2620"/><circle cx="45" cy="25" r="3.2" fill="#3b2620"/>' +
+    '<circle cx="22" cy="23.8" r="1" fill="#fff"/><circle cx="46" cy="23.8" r="1" fill="#fff"/>' +
+    '<ellipse cx="16" cy="42" rx="3.4" ry="2.1" fill="#ff6f8a" opacity=".5"/><ellipse cx="48" cy="42" rx="3.4" ry="2.1" fill="#ff6f8a" opacity=".5"/>' +
+    '<circle cx="29" cy="35.5" r=".9" fill="#1f7a43"/><circle cx="35" cy="35.5" r=".9" fill="#1f7a43"/>' +
+    '<path d="M22 41.5Q32 50 42 41.5" fill="none" stroke="#3b2620" stroke-width="2" stroke-linecap="round"/>'],
+  panda: ['Panda', SH(18) +
+    '<circle cx="15" cy="20" r="8" fill="#2b2b2b"/><circle cx="49" cy="20" r="8" fill="#2b2b2b"/>' +
+    '<circle cx="32" cy="37" r="21" fill="#e6e0dc"/><circle cx="31" cy="36" r="19.6" fill="#fff"/>' +
+    '<ellipse cx="24" cy="36" rx="5.5" ry="7" fill="#2b2b2b" transform="rotate(25 24 36)"/><ellipse cx="40" cy="36" rx="5.5" ry="7" fill="#2b2b2b" transform="rotate(-25 40 36)"/>' +
+    '<circle cx="24.6" cy="35" r="2.2" fill="#fff"/><circle cx="39.4" cy="35" r="2.2" fill="#fff"/><circle cx="24.9" cy="35.3" r="1.2" fill="#2b2b2b"/><circle cx="39.7" cy="35.3" r="1.2" fill="#2b2b2b"/>' +
+    '<ellipse cx="17.5" cy="44" rx="3.2" ry="2" fill="#ff6f8a" opacity=".45"/><ellipse cx="46.5" cy="44" rx="3.2" ry="2" fill="#ff6f8a" opacity=".45"/>' +
+    '<ellipse cx="32" cy="43" rx="2.6" ry="1.8" fill="#2b2b2b"/><path d="M29 46q3 3 6 0" fill="none" stroke="#2b2b2b" stroke-width="1.8" stroke-linecap="round"/>'],
+};
+const PIC_KEYS = Object.keys(PICS);
+const COLORS = ['#7c4dde', '#db2777', '#15803d', '#0284c7', '#ea580c', '#b45309', '#dc2626', '#0f766e'];
+const tint = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
+const pic = (key, color, cls = '') => `<span class="pic ${cls}" style="background:${tint(color, .17)}"><svg viewBox="0 0 64 64" aria-hidden="true">${(PICS[key] || PICS.apple)[1]}</svg></span>`;
+const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I = {
+  gear: ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9"/><circle cx="12" cy="12" r="6.6"/>'),
+  left: ic('<path d="M15 5l-7 7 7 7"/>'),
+  right: ic('<path d="M9 5l7 7-7 7"/>'),
+  dice: ic('<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="8.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="8.5" cy="15.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="15.5" r=".9" fill="currentColor"/>'),
+  copy: ic('<rect x="8.5" y="8.5" width="12" height="12" rx="2.6"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/>'),
+  x: ic('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>'),
+  cal: ic('<rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
+  list: ic('<path d="M9.5 6.5h10M9.5 12h10M9.5 17.5h10"/><circle cx="5" cy="6.5" r="1.1" fill="currentColor"/><circle cx="5" cy="12" r="1.1" fill="currentColor"/><circle cx="5" cy="17.5" r="1.1" fill="currentColor"/>'),
+};
+
+/* ---------- foods and lists ---------- */
+const CATS = [
+  {k: 'main', name: 'Main', ph: 'a main, like pizza'},
+  {k: 'fruit', name: 'Fruit', ph: 'a fruit'},
+  {k: 'veg', name: 'Veggie', ph: 'a veggie'},
+  {k: 'side', name: 'Crunchy side', ph: 'a crunchy side'},
+  {k: 'treat', name: 'Little treat', ph: 'a treat'},
+];
+const START = {
+  breakfast: ['Blueberry pancakes', 'French toast', 'Waffles', 'Oatmeal', 'Scrambled eggs', 'Cereal & milk', 'Yogurt & granola', 'Toast & banana'],
+  am: ['Apple sauce', 'Veggie sticks', 'Rice crackers', 'Granola bar', 'Clementine', 'Cheese stick', 'Goldfish', 'Yogurt tube'],
+  pm: ['Apple slices', 'Dates', 'Pretzels', 'Cereal bar', 'Berries', 'Popcorn', 'Hummus & crackers', 'Banana'],
+  main: ['Pesto pasta', 'Pizza', 'Lunchable', 'Grilled cheese', 'Bagel w/ cream cheese', 'Ham & cheese sandwich', 'Turkey roll-ups', 'Mac & cheese', 'Quesadilla', 'Chicken nuggets'],
+  fruit: ['Grapes', 'Apple slices', 'Strawberries', 'Blueberries', 'Clementine', 'Banana'],
+  veg: ['Carrot sticks', 'Cucumber', 'Snap peas', 'Cherry tomatoes', 'Bell pepper strips'],
+  side: ['Pretzels', 'Goldfish', 'Veggie straws', 'Rice crackers', 'Popcorn'],
+  treat: ['Fruit snacks', 'Cookie', 'Mini muffin', 'Chocolate chips'],
+};
+const MEAL_DEF = [
+  {id: 'breakfast', name: 'Breakfast', color: '#ea580c', pic: 'toast', count: 1},
+  {id: 'am', name: 'AM snack', color: '#b45309', pic: 'apple', count: 2},
+  {id: 'pm', name: 'PM snack', color: '#0284c7', pic: 'strawberry', count: 2},
+];
+const KID_DEF = [{color: '#7c4dde', pic: 'bunny'}, {color: '#db2777', pic: 'cat'}, {color: '#15803d', pic: 'bear'}, {color: '#0284c7', pic: 'frog'}, {color: '#ea580c', pic: 'fox'}, {color: '#0f766e', pic: 'panda'}];
+
+const str = (v, max = 60) => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '';
+const col = (v, d) => /^#[0-9a-f]{6}$/i.test(v) ? v : d;
+const pk = (v, d) => Object.prototype.hasOwnProperty.call(PICS, v) ? v : d;
+const strs = a => { const seen = new Set(), out = []; if (Array.isArray(a)) for (const x of a) { const t = str(x); if (t && !seen.has(low(t))) { seen.add(low(t)); out.push(t); } } return out; };
+
+function newKid(name, i) {
+  const d = KID_DEF[i % KID_DEF.length], choices = {};
+  for (const c of CATS) choices[c.k] = START[c.k].slice();
+  return {id: uid(), name, color: d.color, pic: d.pic, parts: {main: true, fruit: true, veg: true, side: true, treat: false}, choices};
+}
+function fresh() {
+  return {v: 1, started: false, days: [1, 2, 3, 4, 5], out: [], kids: [], meals: MEAL_DEF.map(m => ({...m, on: true, choices: START[m.id].slice()})), plan: {}};
+}
+function normalize(raw) {
+  const s = fresh();
+  if (!raw || typeof raw !== 'object') return s;
+  s.started = !!raw.started;
+  if (Array.isArray(raw.days)) s.days = [...new Set(raw.days.filter(n => Number.isInteger(n) && n >= 0 && n <= 6))].sort();
+  s.out = strs(raw.out);
+  if (Array.isArray(raw.meals)) s.meals = MEAL_DEF.map(d => {
+    const m = raw.meals.find(x => x && x.id === d.id) || {};
+    return {id: d.id, name: str(m.name, 30) || d.name, color: col(m.color, d.color), pic: pk(m.pic, d.pic), count: [1, 2, 3].includes(m.count) ? m.count : d.count, on: m.on !== false, choices: Array.isArray(m.choices) ? strs(m.choices) : START[d.id].slice()};
+  });
+  if (Array.isArray(raw.kids)) s.kids = raw.kids.filter(k => k && typeof k === 'object').slice(0, 8).map((k, i) => {
+    const d = KID_DEF[i % KID_DEF.length], parts = {}, choices = {};
+    for (const c of CATS) { parts[c.k] = k.parts && typeof k.parts === 'object' ? !!k.parts[c.k] : c.k !== 'treat'; choices[c.k] = strs(k.choices && k.choices[c.k]); }
+    return {id: /^[a-z0-9]{1,12}$/.test(k.id) ? k.id : uid(), name: str(k.name, 30) || 'Kid ' + (i + 1), color: col(k.color, d.color), pic: pk(k.pic, d.pic), parts, choices};
+  });
+  const cutoff = ymd(addD(new Date(), -400));
+  if (raw.plan && typeof raw.plan === 'object') for (const [ds, day] of Object.entries(raw.plan)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(ds) || ds < cutoff || !day || typeof day !== 'object') continue;
+    const o = {s: {}};
+    if (day.on === true || day.on === false) o.on = day.on;
+    if (day.s && typeof day.s === 'object') for (const [k, v] of Object.entries(day.s)) { const a = strs(v); if (a.length && /^[a-z0-9:]{1,20}$/.test(k)) o.s[k] = a; }
+    s.plan[ds] = o;
+  }
+  return s;
+}
+
+/* ---------- dates (always local, never UTC) ---------- */
+const pad = n => String(n).padStart(2, '0');
+function ymd(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+function addD(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+const parseD = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const sunday = d => addD(d, -d.getDay());
+const todayS = () => ymd(new Date());
+const fDay = new Intl.DateTimeFormat(undefined, {weekday: 'long', month: 'short', day: 'numeric'});
+const fMD = new Intl.DateTimeFormat(undefined, {month: 'short', day: 'numeric'});
+const fWD = new Intl.DateTimeFormat(undefined, {weekday: 'short'});
+const WD = [0, 1, 2, 3, 4, 5, 6].map(i => fWD.format(new Date(2023, 0, 1 + i)));
+const rangeLabel = (a, b) => { try { return fMD.formatRange(a, b); } catch (e) { return fMD.format(a) + ' – ' + fMD.format(b); } };
+
+/* ---------- saving (this phone only) ---------- */
+const KEY = 'lunchcrew.v1';
+let store = null, saveFailed = false;
+try { localStorage.setItem(KEY + '.probe', '1'); localStorage.removeItem(KEY + '.probe'); store = localStorage; } catch (e) { saveFailed = true; }
+let state;
+{
+  let raw = null;
+  try { raw = store && store.getItem(KEY); } catch (e) {}
+  try { state = normalize(JSON.parse(raw || 'null')); if (raw) store.setItem(KEY + '.prev', raw); }
+  catch (e) { state = fresh(); try { if (raw) store.setItem(KEY + '.broken', raw); } catch (e2) {} }
+}
+function save() {
+  if (!store) { saveFailed = true; paintWarn(); return; }
+  try { store.setItem(KEY, JSON.stringify(state)); if (saveFailed) { saveFailed = false; paintWarn(); } }
+  catch (e) { saveFailed = true; paintWarn(); }
+}
+const undo = [];
+const remember = () => { undo.push(JSON.stringify(state)); if (undo.length > 30) undo.shift(); };
+function doUndo() {
+  const s = undo.pop(); if (!s) return;
+  state = normalize(JSON.parse(s)); save();
+  if (dlg.open && cur && (cur.type === 'welcome' ? state.started : cur.type === 'text')) closeSheet();
+  else { renderView(); if (dlg.open && cur && cur.type === 'settings') paintDays(); else if (dlg.open) changed(); }
+  toast('Undone');
+}
+
+/* ---------- plan helpers ---------- */
+const meal = id => state.meals.find(m => m.id === id);
+const outSet = () => new Set(state.out.map(low));
+function slots() {
+  const m = x => ({key: x.id, kind: 'meal', ref: x, name: x.name, title: x.name, color: x.color, pic: x.pic});
+  const list = [];
+  for (const id of ['breakfast', 'am']) if (meal(id).on) list.push(m(meal(id)));
+  for (const k of state.kids) list.push({key: 'k:' + k.id, kind: 'kid', ref: k, name: k.name, title: k.name + '’s lunch', color: k.color, pic: k.pic});
+  if (meal('pm').on) list.push(m(meal('pm')));
+  return list;
+}
+const getItems = (ds, key) => (state.plan[ds] && state.plan[ds].s[key]) || [];
+function setItems(ds, key, a) { const d = state.plan[ds] || (state.plan[ds] = {s: {}}); if (a.length) d.s[key] = a; else delete d.s[key]; }
+function planned(ds) { const o = state.plan[ds] && state.plan[ds].on; return o === true || (o !== false && state.days.includes(parseD(ds).getDay())); }
+function futureDays(w) { const t = todayS(), out = []; for (let i = 0; i < 7; i++) { const ds = ymd(addD(w, i)); if (ds >= t && planned(ds)) out.push(ds); } return out; }
+
+/* the idea maker: picks from each list, least-used this week first,
+   avoiding yesterday's picks and (for "New idea") what was there before */
+function idea(s, ds, before) {
+  const out = outSet(), counts = new Map(), ws = sunday(parseD(ds));
+  for (let i = 0; i < 7; i++) { const d = ymd(addD(ws, i)); if (d !== ds) for (const t of getItems(d, s.key)) counts.set(low(t), (counts.get(low(t)) || 0) + 1); }
+  const hard = new Set((before || []).map(low));
+  const soft = new Set(getItems(ymd(addD(parseD(ds), -1)), s.key).map(low));
+  if (s.kind === 'meal') for (const o of slots()) if (o.kind === 'meal' && o.key !== s.key) getItems(ds, o.key).forEach(t => soft.add(low(t)));
+  const res = [], taken = new Set();
+  const take = list => {
+    const opts = list.filter(t => !out.has(low(t)) && !taken.has(low(t)));
+    const pool = [opts.filter(t => !hard.has(low(t)) && !soft.has(low(t))), opts.filter(t => !hard.has(low(t))), opts].find(p => p.length);
+    if (!pool) return;
+    const sc = t => counts.get(low(t)) || 0, min = Math.min(...pool.map(sc)), best = pool.filter(t => sc(t) === min);
+    const t = best[Math.floor(Math.random() * best.length)];
+    res.push(t); taken.add(low(t));
+  };
+  if (s.kind === 'kid') { for (const c of CATS) if (s.ref.parts[c.k]) take(s.ref.choices[c.k]); }
+  else for (let i = 0; i < s.ref.count; i++) take(s.ref.choices);
+  return res;
+}
+function fill(all) {
+  const days = futureDays(week), sl = slots();
+  if (!days.length) return toast('No days left to plan this week');
+  remember();
+  const old = {};
+  if (all) for (const ds of days) for (const s of sl) { old[ds + '|' + s.key] = getItems(ds, s.key); setItems(ds, s.key, []); }
+  let n = 0; const miss = new Set();
+  for (const ds of days) for (const s of sl) {
+    if (getItems(ds, s.key).length) continue;
+    const a = idea(s, ds, old[ds + '|' + s.key]);
+    if (a.length) { setItems(ds, s.key, a); n++; } else miss.add(s.name);
+  }
+  if (!n) undo.pop(); else save();
+  renderView();
+  let msg = n ? `${all ? 'Shuffled' : 'Filled'} ${n} ${n === 1 ? 'spot' : 'spots'}` : 'Nothing to fill';
+  if (miss.size) msg += ` · add foods to ${[...miss].join(', ')}`;
+  toast(msg, n > 0);
+}
+function fillLabel() {
+  const days = futureDays(week), sl = slots();
+  if (!days.length || !sl.length) return '';
+  let empty = 0;
+  for (const ds of days) for (const s of sl) if (!getItems(ds, s.key).length) empty++;
+  return empty === days.length * sl.length ? 'Fill the week' : empty ? 'Fill the empty spots' : 'Shuffle the week';
+}
+// "Pizza, blueberries, popcorn": later items start small unless they look like a name or an acronym (PB&J)
+const line = a => a.map((t, i) => i && /^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t).join(', ');
+function weekText() {
+  let t = 'Lunch Crew · ' + rangeLabel(week, addD(week, 6)) + '\n';
+  for (let i = 0; i < 7; i++) {
+    const d = addD(week, i), ds = ymd(d);
+    if (!planned(ds)) continue;
+    const lines = slots().map(s => [s.name, getItems(ds, s.key)]).filter(x => x[1].length);
+    if (lines.length) t += '\n' + fDay.format(d) + '\n' + lines.map(([n, a]) => `${n}: ${line(a)}`).join('\n') + '\n';
+  }
+  return t;
+}
+
+/* ---------- views ---------- */
+let week = sunday(new Date()), tab = location.hash === '#lists' ? 'lists' : 'week';
+const openPast = new Set();
+const view = $('#view'), dlg = $('#dlg');
+let cur = null;
+
+function bar() { return `<div class="bar"><span class="brand"><span class="bp"><svg viewBox="0 0 64 64" aria-hidden="true">${PICS.apple[1]}</svg></span>Lunch Crew</span><button class="icon" data-act="settings" aria-label="Settings">${I.gear}</button></div>`; }
+function warnHtml() { return saveFailed ? '<div class="warn" id="warn">This browser isn’t saving your changes. Open Settings (the gear) and copy a backup so nothing is lost.</div>' : '<div id="warn"></div>'; }
+function paintWarn() { const w = $('#warn'); if (w) w.outerHTML = warnHtml(); }
+
+function viewWeek() {
+  const t = todayS(), thisWeek = ymd(week) === ymd(sunday(new Date())), fl = fillLabel(), sl = slots();
+  let h = `<header class="band"><div class="wrap">${bar()}
+    <div class="range"><button class="icon" data-act="prev" aria-label="Previous week">${I.left}</button><h1>${esc(rangeLabel(week, addD(week, 6)))}</h1><button class="icon" data-act="next" aria-label="Next week">${I.right}</button></div>
+    <div class="acts">${fl ? `<button class="fill" data-act="fill">${I.dice}<span>${fl}</span></button>` : ''}${thisWeek ? '' : '<button class="ghost" data-act="thisweek">This week</button>'}<button class="ghost" data-act="copyweek">${I.copy}<span>Copy</span></button></div>
+  </div></header>${warnHtml()}<div class="wrap days">`;
+  for (let i = 0; i < 7; i++) {
+    const d = addD(week, i), ds = ymd(d), past = ds < t, label = esc(fDay.format(d));
+    if (!planned(ds)) { h += `<section class="day off"><h2><span>${label}</span><button class="link" data-act="dayon" data-d="${ds}">Plan this day</button></h2></section>`; continue; }
+    if (thisWeek && past && !openPast.has(ds)) { h += `<section class="day past"><h2><span>${label}</span><button class="link" data-act="showpast" data-d="${ds}">Show</button></h2></section>`; continue; }
+    h += `<section class="day" id="d-${ds}"><h2><span>${label}</span>${ds === t ? '<em>Today</em>' : ''}${past ? (thisWeek ? `<button class="link" data-act="hidepast" data-d="${ds}">Hide</button>` : '') : `<button class="link" data-act="dayoff" data-d="${ds}">Day off</button>`}</h2><ul>`;
+    for (const s of sl) {
+      const a = getItems(ds, s.key);
+      h += `<li><button class="row" data-act="slot" data-d="${ds}" data-k="${esc(s.key)}">${pic(s.pic, s.color)}<span class="txt"><span class="lbl" style="--c:${s.color}">${esc(s.name)}</span><span class="its${a.length ? '' : ' empty'}">${a.length ? esc(line(a)) : 'Tap to add'}</span></span></button></li>`;
+    }
+    if (!sl.length) h += '<li class="muted">Add a kid on the Lists tab.</li>';
+    h += '</ul></section>';
+  }
+  return h + '</div>';
+}
+function listCount(L) { const o = outSet(), all = L.kind === 'kid' ? CATS.flatMap(c => L.ref.choices[c.k]) : L.ref.choices; return [all.length, all.filter(t => o.has(low(t))).length]; }
+function lists() { return [...['breakfast', 'am'].map(id => ({kind: 'meal', ref: meal(id)})), ...state.kids.map(k => ({kind: 'kid', ref: k})), {kind: 'meal', ref: meal('pm')}]; }
+function viewLists() {
+  let h = `<header class="band"><div class="wrap">${bar()}<h1 class="title">Food lists</h1><p>One list for each kid’s lunchbox, plus breakfast and snacks. The week is filled from these lists.</p></div></header>${warnHtml()}<div class="wrap"><div class="cards">`;
+  for (const L of lists()) {
+    const [n, o] = listCount(L), off = L.kind === 'meal' && !L.ref.on;
+    h += `<button class="card" data-act="list" data-id="${esc(L.ref.id)}">${pic(L.ref.pic, L.ref.color, 'big')}<span class="txt"><b style="--c:${L.ref.color}">${esc(L.ref.name)}</b><small>${n} ${n === 1 ? 'food' : 'foods'}${o ? ` · ${o} ran out` : ''}${off ? ' · not in the week' : ''}</small></span>${I.right}</button>`;
+  }
+  h += `<button class="card add" data-act="addkid">+ Add a kid</button></div><p class="note">The foods you start with are examples. Take off what they won’t eat and add what they will.</p>`;
+  h += `<section class="shop"><h2>Shopping list</h2>`;
+  h += state.out.length ? `<ul>${state.out.map((t, i) => `<li><span>${esc(t)}</span><button class="btn" data-act="restock" data-i="${i}">Got it</button></li>`).join('')}</ul>` : '<p class="hint">Nothing yet. In any list, tap a food when you run out of it and it lands here. Lunch ideas skip it until you tap “Got it”.</p>';
+  h += `<form class="add" id="shopadd"><input id="shopin" type="text" autocomplete="off" enterkeyhint="done" placeholder="Add something else to buy" aria-label="Add to shopping list"><button class="btn">Add</button></form></section></div>`;
+  return h;
+}
+function renderView() {
+  view.innerHTML = tab === 'lists' ? viewLists() : viewWeek();
+  $('#tab-week').innerHTML = I.cal + 'Week';
+  $('#tab-lists').innerHTML = I.list + 'Lists';
+  $('#tab-week').toggleAttribute('aria-current', false); $('#tab-lists').toggleAttribute('aria-current', false);
+  $('#tab-' + tab).setAttribute('aria-current', 'page');
+}
+
+/* ---------- sheets ---------- */
+function openSheet(c, html) {
+  cur = c; dlg.innerHTML = html;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+function closeSheet() { if (dlg.open) dlg.close(); }
+dlg.addEventListener('close', () => { cur = null; document.body.appendChild($('#toast')); renderView(); });
+dlg.addEventListener('cancel', e => { if (cur && cur.type === 'welcome') e.preventDefault(); });
+dlg.addEventListener('click', e => { if (e.target === dlg && cur && cur.type !== 'welcome') closeSheet(); });
+
+const slotOf = key => slots().find(s => s.key === key);
+function openSlot(ds, key) {
+  const s = slotOf(key); if (!s) return;
+  openSheet({type: 'slot', ds, key}, `<div class="sh-head">${pic(s.pic, s.color)}<div class="sh-t"><b>${esc(s.title)}</b><small>${esc(fDay.format(parseD(ds)))}</small></div><button class="done" data-act="close" autofocus>Done</button></div>
+  <div class="sh-body" style="--c:${s.color}"><div class="chips" id="cur"></div>
+  <form class="add" id="slotadd"><input id="slotin" type="text" autocomplete="off" enterkeyhint="done" placeholder="Type anything to add" aria-label="Add a food"><button class="btn">Add</button></form>
+  <div class="two"><button class="btn sun" data-act="reroll">${I.dice}New idea</button><button class="btn" data-act="clearslot">Clear</button></div><div id="picks"></div></div>`);
+  paintSlot();
+}
+function paintSlot() {
+  const s = slotOf(cur.key); if (!s) return closeSheet();
+  const a = getItems(cur.ds, cur.key), have = new Set(a.map(low)), o = outSet();
+  $('#cur').innerHTML = a.length ? a.map((t, i) => `<span class="chip on"><span class="ct">${esc(t)}</span><button class="x" data-act="rmitem" data-i="${i}" aria-label="Take off ${esc(t)}">${I.x}</button></span>`).join('') : '<p class="muted">Nothing planned yet. Tap New idea, or pick foods below.</p>';
+  const groups = s.kind === 'kid' ? CATS.map(c => [c.name, s.ref.choices[c.k]]) : [['', s.ref.choices]];
+  const any = groups.some(g => g[1].length);
+  $('#picks').innerHTML = `<h3>${esc(s.kind === 'kid' ? 'From ' + s.name + '’s list' : 'From the ' + s.name + ' list')}</h3>` +
+    (any ? groups.map(([n, list]) => list.length ? `${n ? `<h4>${esc(n)}</h4>` : ''}<div class="chips">${list.map(t => `<button class="chip${have.has(low(t)) ? ' on' : ''}${o.has(low(t)) ? ' out' : ''}" data-act="pick" data-t="${esc(t)}" aria-pressed="${have.has(low(t))}">${esc(t)}</button>`).join('')}</div>` : '').join('') + (o.size ? '<p class="hint">Crossed-out foods ran out. They’re on the shopping list.</p>' : '')
+      : `<p class="muted">This list is empty.</p><button class="btn" data-act="list" data-id="${esc(s.kind === 'kid' ? s.ref.id : s.key)}">Add foods to the list</button>`);
+}
+
+const findList = id => { const m = state.meals.find(x => x.id === id); if (m) return {kind: 'meal', ref: m}; const k = state.kids.find(x => x.id === id); return k ? {kind: 'kid', ref: k} : null; };
+function openList(id, focusName) {
+  const L = findList(id); if (!L) return;
+  const r = L.ref, kid = L.kind === 'kid';
+  const groups = kid ? CATS : [{k: 'all', name: 'Foods', ph: 'a food'}];
+  openSheet({type: 'list', id}, `<div class="sh-head" style="--c:${r.color}"><span id="lpic">${pic(r.pic, r.color)}</span><input class="name" id="lname" value="${esc(r.name)}" maxlength="30" autocomplete="off" aria-label="List name"><button class="done" data-act="close" ${focusName ? '' : 'autofocus'}>Done</button></div>
+  <div class="sh-body" id="lbody" style="--c:${r.color}">
+  ${kid ? `<h3>What goes in ${esc(r.name)}’s lunchbox</h3><div class="tog" id="parts"></div>` : `<h3>Foods per ${esc(r.name.toLowerCase())}</h3><div class="tog" id="count"></div><h3>Show in the week</h3><div class="tog" id="onoff"></div>`}
+  <p class="hint">Tap a food when you run out of it: it moves to the shopping list and the ideas skip it. Tap it again when it’s back. The × takes it off this list.</p>
+  ${groups.map(g => `<h3>${esc(g.name)}</h3><div class="chips" id="g-${g.k}"></div><form class="add" data-cat="${g.k}"><input type="text" id="in-${g.k}" autocomplete="off" enterkeyhint="done" placeholder="Add ${esc(g.ph)}" aria-label="Add to ${esc(g.name)}"><button class="btn">Add</button></form>`).join('')}
+  <p class="hint">Tip: type several at once with commas, like “kiwi, pears, mango”.</p>
+  <h3>Color</h3><div class="sw" id="sw"></div>
+  <h3>Picture</h3><div class="picgrid" id="pg"></div>
+  ${kid ? `<button class="btn danger" data-act="delkid" id="delkid">Remove ${esc(r.name)}</button>` : ''}</div>`);
+  paintList();
+  if (focusName) { const n = $('#lname'); n.focus(); n.select(); }
+}
+function paintList() {
+  const L = findList(cur.id); if (!L) return closeSheet();
+  const r = L.ref, kid = L.kind === 'kid', o = outSet();
+  $('#lpic').innerHTML = pic(r.pic, r.color);
+  $('.sh-head').style.setProperty('--c', r.color); $('#lbody').style.setProperty('--c', r.color);
+  $('#sw').innerHTML = COLORS.map(c => `<button class="swatch${c === r.color ? ' on' : ''}" style="background:${c}" data-act="color" data-c="${c}" aria-label="Color ${c}" aria-pressed="${c === r.color}"></button>`).join('');
+  $('#pg').innerHTML = PIC_KEYS.map(k => `<button class="pk${k === r.pic ? ' on' : ''}" data-act="setpic" data-p="${k}" aria-label="${PICS[k][0]}" aria-pressed="${k === r.pic}">${pic(k, r.color)}</button>`).join('');
+  if (kid) $('#parts').innerHTML = CATS.map(c => `<button class="tg${r.parts[c.k] ? ' on' : ''}" data-act="part" data-c="${c.k}" aria-pressed="${!!r.parts[c.k]}">${c.name}</button>`).join('');
+  else {
+    $('#count').innerHTML = [1, 2, 3].map(n => `<button class="tg${r.count === n ? ' on' : ''}" data-act="count" data-n="${n}" aria-pressed="${r.count === n}">${n}</button>`).join('');
+    $('#onoff').innerHTML = `<button class="tg${r.on ? ' on' : ''}" data-act="onoff" data-v="1" aria-pressed="${r.on}">Yes</button><button class="tg${r.on ? '' : ' on'}" data-act="onoff" data-v="0" aria-pressed="${!r.on}">No</button>`;
+  }
+  for (const g of kid ? CATS : [{k: 'all'}]) {
+    const list = kid ? r.choices[g.k] : r.choices;
+    $('#g-' + g.k).innerHTML = list.length ? list.map((t, i) => `<span class="chip${o.has(low(t)) ? ' out' : ''}"><button data-act="toggleout" data-g="${g.k}" data-i="${i}" aria-pressed="${o.has(low(t))}" aria-label="${esc(t)}${o.has(low(t)) ? ', ran out' : ''}">${esc(t)}</button><button class="x" data-act="delchoice" data-g="${g.k}" data-i="${i}" aria-label="Take ${esc(t)} off the list">${I.x}</button></span>`).join('') : '<p class="muted">Nothing here yet.</p>';
+  }
+}
+const choiceList = (L, g) => L.kind === 'kid' ? L.ref.choices[g] : L.ref.choices;
+
+function openSettings() {
+  openSheet({type: 'settings'}, `<div class="sh-head"><div class="sh-t"><b>Settings</b></div><button class="done" data-act="close" autofocus>Done</button></div><div class="sh-body">
+  <h3>Days to plan</h3><div class="tog" id="days"></div><p class="hint">Other days show “Plan this day”, so you can add one when you need it.</p>
+  <h3>Back up</h3><p>Everything is saved on this phone, in this browser, and nowhere else. Now and then, copy a backup and keep it in Notes or an email to yourself. It also moves your lists to a new phone.</p>
+  <button class="btn wide" data-act="copybackup">${I.copy}Copy backup</button>
+  <h3>Restore a backup</h3><textarea id="restorein" placeholder="Paste a backup here" aria-label="Backup to restore"></textarea><button class="btn wide" data-act="restore">Restore</button>
+  <h3>Start over</h3><p class="hint">Erases every list and every week on this phone.</p><button class="btn danger" data-act="reset" id="resetbtn" style="margin-top:4px">Erase everything</button></div>`);
+  paintDays();
+}
+function paintDays() { $('#days').innerHTML = WD.map((n, i) => `<button class="tg${state.days.includes(i) ? ' on' : ''}" data-act="day" data-i="${i}" aria-pressed="${state.days.includes(i)}">${esc(n)}</button>`).join(''); }
+function openText(title, text) {
+  openSheet({type: 'text'}, `<div class="sh-head"><div class="sh-t"><b>${esc(title)}</b><small>Select it all and copy</small></div><button class="done" data-act="close" autofocus>Done</button></div><div class="sh-body"><textarea id="copytext" readonly style="min-height:260px" aria-label="${esc(title)}">${esc(text)}</textarea></div>`);
+  const ta = $('#copytext'); ta.focus(); ta.select();
+}
+function copyOut(text, ok, title) {
+  const fall = () => openText(title, text);
+  try { navigator.clipboard.writeText(text).then(() => toast(ok), fall); } catch (e) { fall(); }
+}
+
+function openWelcome() {
+  const row = i => `<label class="wk">${pic(KID_DEF[i % KID_DEF.length].pic, KID_DEF[i % KID_DEF.length].color)}<input class="name" id="wk${i}" style="--c:${KID_DEF[i % KID_DEF.length].color}" type="text" autocomplete="off" maxlength="30" placeholder="Kid’s name" aria-label="Kid ${i + 1} name"></label>`;
+  openSheet({type: 'welcome', n: 3}, `<div class="welcome"><div class="hero">${['toast', 'apple', 'bunny', 'cat', 'bear', 'strawberry'].map((k, i) => pic(k, [MEAL_DEF[0].color, MEAL_DEF[1].color, KID_DEF[0].color, KID_DEF[1].color, KID_DEF[2].color, MEAL_DEF[2].color][i])).join('')}</div>
+  <h2>Who’s eating?</h2><p>Type each kid’s name. Every kid gets their own list of foods they’ll actually eat, and Lunch Crew fills the week with lunches and snacks from those lists. You can change anything after.</p>
+  <form id="welcome"><div id="wkrows">${[0, 1, 2].map(row).join('')}</div><button type="button" class="link" data-act="wmore">+ Another kid</button><button class="btn sun big">${I.dice}Plan our week</button></form></div>`);
+  cur.row = row;
+}
+
+/* ---------- toast ---------- */
+let toastT = 0;
+function toast(msg, canUndo) {
+  const el = $('#toast');
+  (dlg.open ? dlg : document.body).appendChild(el);
+  el.innerHTML = `<span>${esc(msg)}</span>${canUndo ? '<button data-act="undo">Undo</button>' : ''}`;
+  el.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), canUndo ? 6000 : 3200);
+}
+
+/* ---------- actions ---------- */
+const changed = () => { save(); if (cur && cur.type === 'slot') paintSlot(); if (cur && cur.type === 'list') paintList(); renderView(); };
+function addChoices(list, text) {
+  const have = new Set(list.map(low)); let n = 0;
+  for (const part of text.split(',')) { const t = str(part); if (t && !have.has(low(t))) { list.push(t); have.add(low(t)); n++; } }
+  return n;
+}
+function toggleOut(t) {
+  const i = state.out.findIndex(x => low(x) === low(t));
+  if (i >= 0) state.out.splice(i, 1); else state.out.push(t);
+}
+const ACT = {
+  tab: b => { tab = b.dataset.t; try { history.replaceState(null, '', '#' + tab); } catch (e) {} renderView(); window.scrollTo(0, 0); },
+  prev: () => { week = addD(week, -7); renderView(); },
+  next: () => { week = addD(week, 7); renderView(); },
+  thisweek: () => { week = sunday(new Date()); renderView(); },
+  fill: () => fill(fillLabel() === 'Shuffle the week'),
+  copyweek: () => copyOut(weekText(), 'Week copied. Paste it into a text or a note.', 'This week'),
+  dayon: b => { remember(); (state.plan[b.dataset.d] || (state.plan[b.dataset.d] = {s: {}})).on = true; save(); renderView(); },
+  dayoff: b => { remember(); (state.plan[b.dataset.d] || (state.plan[b.dataset.d] = {s: {}})).on = false; save(); renderView(); toast('Day off', true); },
+  showpast: b => { openPast.add(b.dataset.d); renderView(); },
+  hidepast: b => { openPast.delete(b.dataset.d); renderView(); },
+  slot: b => openSlot(b.dataset.d, b.dataset.k),
+  settings: () => openSettings(),
+  close: () => closeSheet(),
+  undo: () => doUndo(),
+  rmitem: b => { const a = getItems(cur.ds, cur.key).slice(); a.splice(+b.dataset.i, 1); remember(); setItems(cur.ds, cur.key, a); changed(); },
+  pick: b => { const t = b.dataset.t, a = getItems(cur.ds, cur.key).slice(), i = a.findIndex(x => low(x) === low(t)); if (i >= 0) a.splice(i, 1); else a.push(t); remember(); setItems(cur.ds, cur.key, a); changed(); },
+  reroll: () => { const s = slotOf(cur.key); const a = idea(s, cur.ds, getItems(cur.ds, cur.key)); if (!a.length) return toast('That list is empty, so there’s nothing to pick from'); remember(); setItems(cur.ds, cur.key, a); changed(); },
+  clearslot: () => { if (!getItems(cur.ds, cur.key).length) return; remember(); setItems(cur.ds, cur.key, []); changed(); toast('Cleared', true); },
+  list: b => openList(b.dataset.id),
+  addkid: () => { remember(); const k = newKid('Kid ' + (state.kids.length + 1), state.kids.length); state.kids.push(k); save(); renderView(); openList(k.id, true); },
+  color: b => { findList(cur.id).ref.color = b.dataset.c; changed(); },
+  setpic: b => { findList(cur.id).ref.pic = b.dataset.p; changed(); },
+  part: b => { const r = findList(cur.id).ref; r.parts[b.dataset.c] = !r.parts[b.dataset.c]; changed(); },
+  count: b => { findList(cur.id).ref.count = +b.dataset.n; changed(); },
+  onoff: b => { findList(cur.id).ref.on = b.dataset.v === '1'; changed(); },
+  toggleout: b => { const L = findList(cur.id), t = choiceList(L, b.dataset.g)[+b.dataset.i]; if (!t) return; toggleOut(t); changed(); },
+  delchoice: b => { const L = findList(cur.id), list = choiceList(L, b.dataset.g), t = list[+b.dataset.i]; if (!t) return; remember(); list.splice(+b.dataset.i, 1); changed(); toast(`Took ${t} off the list`, true); },
+  delkid: b => {
+    const L = findList(cur.id);
+    if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = `Tap again to remove ${L.ref.name} and their lunches`; return; }
+    remember(); state.kids = state.kids.filter(k => k.id !== L.ref.id);
+    for (const d of Object.values(state.plan)) delete d.s['k:' + L.ref.id];
+    save(); closeSheet(); toast(`Removed ${L.ref.name}`, true);
+  },
+  restock: b => { const t = state.out[+b.dataset.i]; if (t === undefined) return; remember(); state.out.splice(+b.dataset.i, 1); save(); renderView(); toast(`${t} is back`, true); },
+  day: b => { const i = +b.dataset.i; remember(); state.days = state.days.includes(i) ? state.days.filter(x => x !== i) : [...state.days, i].sort(); save(); paintDays(); },
+  copybackup: () => copyOut(JSON.stringify(state), 'Backup copied. Paste it into Notes or an email to yourself.', 'Your backup'),
+  restore: () => {
+    let raw; try { raw = JSON.parse($('#restorein').value); } catch (e) { return toast('That isn’t a Lunch Crew backup. Paste the whole thing.'); }
+    if (!raw || !Array.isArray(raw.kids) || !Array.isArray(raw.meals)) return toast('That isn’t a Lunch Crew backup.');
+    remember(); state = normalize(raw); state.started = true; save(); closeSheet(); toast('Backup restored', true);
+  },
+  reset: b => {
+    if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Tap again to erase everything'; return; }
+    remember(); state = fresh(); save(); week = sunday(new Date()); openWelcome(); toast('Erased. Undo brings it all back.', true);
+  },
+  wmore: () => { const rows = $('#wkrows'); if (cur.n >= 8) return; rows.insertAdjacentHTML('beforeend', cur.row(cur.n)); $('#wk' + cur.n).focus(); cur.n++; },
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const f = ACT[b.dataset.act]; if (!f) return;
+  e.preventDefault(); f(b);
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === 'slotadd') {
+    const inp = $('#slotin'), a = getItems(cur.ds, cur.key).slice(); let n = 0;
+    for (const part of inp.value.split(',')) { const t = str(part); if (t) { a.push(t); n++; } }
+    if (n) { remember(); setItems(cur.ds, cur.key, a); inp.value = ''; changed(); }
+  } else if (f.dataset.cat) {
+    const L = findList(cur.id), inp = f.querySelector('input');
+    if (addChoices(choiceList(L, f.dataset.cat), inp.value)) { remember(); changed(); }
+    inp.value = '';
+  } else if (f.id === 'shopadd') {
+    const inp = $('#shopin'); let n = 0;
+    for (const part of inp.value.split(',')) { const t = str(part); if (t && !state.out.some(x => low(x) === low(t))) { state.out.push(t); n++; } }
+    if (n) { save(); renderView(); $('#shopin').focus(); }
+    else inp.value = '';
+  } else if (f.id === 'welcome') {
+    const names = [...f.querySelectorAll('input')].map(i => str(i.value, 30)).filter(Boolean);
+    if (!names.length) { const i = $('#wk0'); i.focus(); i.placeholder = 'Type at least one name'; return; }
+    state.kids = names.map((n, i) => newKid(n, i)); state.started = true;
+    week = sunday(new Date()); if (!futureDays(week).length) week = addD(week, 7);
+    save(); closeSheet(); tab = 'week'; fill(false);
+  }
+});
+let nameT = 0;
+document.addEventListener('input', e => {
+  if (e.target.id !== 'lname' || !cur || cur.type !== 'list') return;
+  const r = findList(cur.id).ref, v = str(e.target.value, 30);
+  if (!v) return;
+  r.name = v; clearTimeout(nameT); nameT = setTimeout(() => { save(); renderView(); }, 350);
+});
+window.addEventListener('storage', e => {
+  if (e.key !== KEY || !e.newValue) return;
+  try { state = normalize(JSON.parse(e.newValue)); } catch (err) { return; }
+  if (dlg.open && cur && cur.type !== 'welcome') closeSheet(); else renderView();
+});
+window.addEventListener('hashchange', () => { const t = location.hash === '#lists' ? 'lists' : 'week'; if (t !== tab) { tab = t; renderView(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !dlg.open) renderView(); });
+
+/* ---------- start ---------- */
+if (state.started && !futureDays(week).length) week = addD(week, 7);
+renderView();
+if (!state.started) openWelcome();
+}
+</script>
+</body>
+</html>
